@@ -27,10 +27,9 @@
                     Background="{StaticResource ColorPrincipal}"
                     Margin="0,0,12,0">
                 <TextBlock Text="&#xE8FD;"
-                           Style="{StaticResource IconoMdl2}"
+                           Style="{StaticResource IconoMdl2Centrado}"
                            FontSize="20"
-                           Foreground="{StaticResource ColorTarjeta}"
-                           HorizontalAlignment="Center"/>
+                           Foreground="{StaticResource ColorTarjeta}"/>
             </Border>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="GESTIÓN DE LABORATORIO" Style="{StaticResource Subtitulo}"/>
@@ -61,7 +60,7 @@
                         <TextBlock Text="PRIMER LISTADO" Style="{StaticResource Subtitulo}"/>
                         <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                             <TextBlock Text="&#xE8FD;" Style="{StaticResource IconoMdl2}" FontSize="16"
-                                       Foreground="{StaticResource ColorPrincipal}" Margin="0,0,8,0"/>
+                                       Foreground="{StaticResource ColorPrincipal}"/>
                             <TextBlock Text="Tipos de muestra" Style="{StaticResource TituloPanel}"/>
                         </StackPanel>
                     </StackPanel>
@@ -69,7 +68,7 @@
                     <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                             <TextBlock Text="&#xE70F;" Style="{StaticResource IconoMdl2}" FontSize="14"
-                                       Foreground="{StaticResource ColorPrincipal}" Margin="0,0,6,0"/>
+                                       Foreground="{StaticResource ColorPrincipal}"/>
                             <TextBlock x:Name="txtTituloTipo" Text="NUEVO TIPO" Style="{StaticResource Subtitulo}"
                                        VerticalAlignment="Center"/>
                         </StackPanel>
@@ -90,21 +89,21 @@
                             <Button x:Name="btnNuevoTipo" Grid.Column="0" Style="{StaticResource BotonTipoSecundario}"
                                     Click="btnNuevoTipo_Click" ToolTip="Preparar un tipo nuevo">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE710;" Style="{StaticResource IconoMdl2}" FontSize="12" Margin="0,0,4,0"/>
+                                    <TextBlock Text="&#xE710;" Style="{StaticResource IconoMdl2Compacto}" FontSize="12"/>
                                     <TextBlock Text="Nuevo" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button x:Name="btnGuardarTipo" Grid.Column="2" Style="{StaticResource BotonTipoPrincipal}"
                                     Click="btnGuardarTipo_Click" ToolTip="Guardar el tipo seleccionado">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE74E;" Style="{StaticResource IconoMdl2}" FontSize="12" Margin="0,0,4,0"/>
+                                    <TextBlock Text="&#xE74E;" Style="{StaticResource IconoMdl2Compacto}" FontSize="12"/>
                                     <TextBlock Text="Guardar" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
                             <Button x:Name="btnEliminarTipo" Grid.Column="4" Style="{StaticResource BotonTipoPeligro}"
                                     Click="btnEliminarTipo_Click" ToolTip="Eliminar el tipo seleccionado">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE74D;" Style="{StaticResource IconoMdl2}" FontSize="12" Margin="0,0,4,0"/>
+                                    <TextBlock Text="&#xE74D;" Style="{StaticResource IconoMdl2Compacto}" FontSize="12"/>
                                     <TextBlock Text="Eliminar" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
@@ -160,10 +159,9 @@
                                             Background="{StaticResource ColorSeleccion}"
                                             Margin="0,0,10,0">
                                         <TextBlock Text="{Binding Icono}"
-                                                   Style="{StaticResource IconoMdl2}"
+                                                   Style="{StaticResource IconoMdl2Centrado}"
                                                    FontSize="14"
-                                                   Foreground="{StaticResource ColorPrincipal}"
-                                                   HorizontalAlignment="Center"/>
+                                                   Foreground="{StaticResource ColorPrincipal}"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding NombreMostrar}" Style="{StaticResource TextoLista}"/>
@@ -199,7 +197,7 @@
                                 Style="{StaticResource BotonPrincipal}"
                                 Click="btnNueva_Click">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                                <TextBlock Text="&#xE710;" Style="{StaticResource IconoMdl2}" FontSize="14" Margin="0,0,8,0"/>
+                                <TextBlock Text="&#xE710;" Style="{StaticResource IconoMdl2}" FontSize="14"/>
                                 <TextBlock Text="Nueva muestra" Width="52" TextWrapping="Wrap" TextAlignment="Center"
                                            FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
@@ -321,7 +319,7 @@
                                         <TextBlock x:Name="TextoEstado" Text="{Binding Resultado}" FontSize="13" FontWeight="SemiBold"
                                                    Foreground="{StaticResource ColorNormal}"/>
                                     </Border>
-                                    <TextBlock Grid.Column="3" Text="&#xE76C;" Style="{StaticResource IconoMdl2}"
+                                    <TextBlock Grid.Column="3" Text="&#xE76C;" Style="{StaticResource IconoMdl2Centrado}"
                                                FontSize="12" Foreground="{StaticResource ColorSecundario}"/>
                                 </Grid>
                                 <DataTemplate.Triggers>
@@ -356,10 +354,9 @@
                         <Border Width="36" Height="36" CornerRadius="10"
                                 Background="{StaticResource ColorSeleccion}"
                                 Margin="0,0,10,0">
-                            <TextBlock Text="&#xE8FD;" Style="{StaticResource IconoMdl2}"
+                            <TextBlock Text="&#xE8FD;" Style="{StaticResource IconoMdl2Centrado}"
                                        FontSize="16"
-                                       Foreground="{StaticResource ColorPrincipal}"
-                                       HorizontalAlignment="Center"/>
+                                       Foreground="{StaticResource ColorPrincipal}"/>
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="EDITAR REGISTRO" Style="{StaticResource Subtitulo}"/>
@@ -379,7 +376,7 @@
                                 Style="{StaticResource BotonPrincipal}"
                                 Click="btnGuardar_Click">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE74E;" Style="{StaticResource IconoMdl2}" Margin="0,0,6,0"/>
+                                <TextBlock Text="&#xE74E;" Style="{StaticResource IconoMdl2}"/>
                                 <TextBlock Text="Guardar" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
@@ -387,7 +384,7 @@
                                 Style="{StaticResource BotonSecundario}"
                                 Click="btnLimpiar_Click">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE711;" Style="{StaticResource IconoMdl2}" Margin="0,0,6,0"/>
+                                <TextBlock Text="&#xE711;" Style="{StaticResource IconoMdl2}"/>
                                 <TextBlock Text="Limpiar" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
@@ -395,7 +392,7 @@
                                 Style="{StaticResource BotonPeligro}"
                                 Click="btnEliminar_Click">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE74D;" Style="{StaticResource IconoMdl2}" Margin="0,0,6,0"/>
+                                <TextBlock Text="&#xE74D;" Style="{StaticResource IconoMdl2}"/>
                                 <TextBlock Text="Eliminar" FontWeight="SemiBold" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
