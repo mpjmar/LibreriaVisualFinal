@@ -155,12 +155,16 @@ namespace LibreriaVisualFinal
         {
             if (!IsLoaded) return;
             TipoMuestra tipo = lstTipos.SelectedItem as TipoMuestra;
-            txtFiltroTipo.Text = tipo == null ? "Todos los tipos" : tipo.Nombre;
+            txtFiltroTipo.Text = tipo == null || tipo.Id == 0 ? "Todos los tipos" : tipo.Nombre;
             CargarMuestras(TipoSeleccionadoId(), txtBuscar.Text);
         }
 
         private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
         {
+            txtPlaceholderBuscar.Visibility = string.IsNullOrEmpty(txtBuscar.Text)
+                ? Visibility.Visible
+                : Visibility.Collapsed;
+
             if (!IsLoaded) return;
             CargarMuestras(TipoSeleccionadoId(), txtBuscar.Text);
         }
