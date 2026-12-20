@@ -30,6 +30,10 @@
         <SolidColorBrush x:Key="ColorNormalFondo" Color="#E1F4EA"/>
         <SolidColorBrush x:Key="ColorRevisionFondo" Color="#FDEDD2"/>
         <SolidColorBrush x:Key="ColorCriticoFondo" Color="#FBE4E4"/>
+        <SolidColorBrush x:Key="ColorPrincipalHover" Color="#1F7A70"/>
+        <SolidColorBrush x:Key="ColorPrincipalPulsado" Color="#0F524C"/>
+        <SolidColorBrush x:Key="ColorCriticoHover" Color="#B44543"/>
+        <SolidColorBrush x:Key="ColorCriticoPulsado" Color="#9A3A38"/>
 
         <Style x:Key="IconoMdl2" TargetType="TextBlock">
             <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
@@ -55,6 +59,47 @@
             <Setter Property="Cursor" Value="Hand"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Template" Value="{StaticResource PlantillaBoton}"/>
+        </Style>
+
+        <Style x:Key="BotonPrincipal" TargetType="Button" BasedOn="{StaticResource BotonBase}">
+            <Setter Property="Background" Value="{StaticResource ColorPrincipal}"/>
+            <Setter Property="Foreground" Value="{StaticResource ColorTarjeta}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource ColorPrincipalHover}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{StaticResource ColorPrincipalPulsado}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BotonSecundario" TargetType="Button" BasedOn="{StaticResource BotonBase}">
+            <Setter Property="Background" Value="{StaticResource ColorTarjeta}"/>
+            <Setter Property="Foreground" Value="{StaticResource ColorTexto}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource ColorBorde}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource ColorSeleccion}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{StaticResource ColorBorde}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="BotonPeligro" TargetType="Button" BasedOn="{StaticResource BotonBase}">
+            <Setter Property="Background" Value="{StaticResource ColorCritico}"/>
+            <Setter Property="Foreground" Value="{StaticResource ColorTarjeta}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{StaticResource ColorCriticoHover}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{StaticResource ColorCriticoPulsado}"/>
+                </Trigger>
+            </Style.Triggers>
         </Style>
 
         <Style x:Key="CampoTexto" TargetType="TextBox">
@@ -313,8 +358,7 @@
                 <DockPanel>
                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
                         <Button x:Name="btnNueva" DockPanel.Dock="Right" Width="122" Height="52" Padding="10,6" Margin="8,0,0,0"
-                                Style="{StaticResource BotonBase}"
-                                Background="{StaticResource ColorPrincipal}" Foreground="{StaticResource ColorTarjeta}"
+                                Style="{StaticResource BotonPrincipal}"
                                 Click="btnNueva_Click">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                                 <TextBlock Text="&#xE710;" Style="{StaticResource IconoMdl2}" FontSize="14" Margin="0,0,8,0"/>
@@ -495,9 +539,7 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Button x:Name="btnGuardar" Grid.Column="0"
-                                Style="{StaticResource BotonBase}"
-                                Background="{StaticResource ColorPrincipal}"
-                                Foreground="{StaticResource ColorTarjeta}"
+                                Style="{StaticResource BotonPrincipal}"
                                 Click="btnGuardar_Click">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE74E;" Style="{StaticResource IconoMdl2}" Margin="0,0,6,0"/>
@@ -505,11 +547,7 @@
                             </StackPanel>
                         </Button>
                         <Button x:Name="btnLimpiar" Grid.Column="2"
-                                Style="{StaticResource BotonBase}"
-                                Background="{StaticResource ColorTarjeta}"
-                                BorderBrush="{StaticResource ColorBorde}"
-                                BorderThickness="1"
-                                Foreground="{StaticResource ColorTexto}"
+                                Style="{StaticResource BotonSecundario}"
                                 Click="btnLimpiar_Click">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE711;" Style="{StaticResource IconoMdl2}" Margin="0,0,6,0"/>
@@ -517,9 +555,7 @@
                             </StackPanel>
                         </Button>
                         <Button x:Name="btnEliminar" Grid.Column="4"
-                                Style="{StaticResource BotonBase}"
-                                Background="{StaticResource ColorCritico}"
-                                Foreground="{StaticResource ColorTarjeta}"
+                                Style="{StaticResource BotonPeligro}"
                                 Click="btnEliminar_Click">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE74D;" Style="{StaticResource IconoMdl2}" Margin="0,0,6,0"/>
