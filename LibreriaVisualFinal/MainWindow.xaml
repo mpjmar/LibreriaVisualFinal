@@ -311,7 +311,6 @@
                     </StackPanel>
 
                     <ListBox x:Name="lstTipos" BorderThickness="0" Background="Transparent"
-                             DisplayMemberPath="NombreMostrar"
                              SelectedValuePath="Id"
                              SelectionChanged="lstTipos_SelectionChanged">
                         <ListBox.ItemContainerStyle>
