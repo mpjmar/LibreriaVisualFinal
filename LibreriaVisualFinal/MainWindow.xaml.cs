@@ -171,12 +171,14 @@ namespace LibreriaVisualFinal
                 tipoSeleccionado = null;
                 txtTipoNombre.Text = "";
                 txtTipoArea.Text = "";
+                txtTituloTipo.Text = "NUEVO TIPO";
                 return;
             }
 
             tipoSeleccionado = tipo;
             txtTipoNombre.Text = tipo.Nombre;
             txtTipoArea.Text = tipo.Area;
+            txtTituloTipo.Text = "EDITAR TIPO";
         }
 
         private void btnNuevoTipo_Click(object sender, RoutedEventArgs e)
@@ -185,6 +187,7 @@ namespace LibreriaVisualFinal
             tipoSeleccionado = null;
             txtTipoNombre.Text = "";
             txtTipoArea.Text = "";
+            txtTituloTipo.Text = "NUEVO TIPO";
             txtTipoNombre.Focus();
         }
 
