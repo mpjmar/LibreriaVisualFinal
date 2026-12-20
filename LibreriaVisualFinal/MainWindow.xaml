@@ -14,7 +14,7 @@
         Background="{DynamicResource ColorFondo}"
         Foreground="{DynamicResource ColorTexto}"
         FontFamily="Segoe UI"
-        FontSize="13">
+        FontSize="14">
 
     <Window.Resources>
         <SolidColorBrush x:Key="ColorFondo" Color="#EFF5F3"/>
@@ -240,7 +240,7 @@
             </Border>
             <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="GESTIÓN DE LABORATORIO"
-                           FontSize="10"
+                           FontSize="13"
                            FontWeight="SemiBold"
                            Foreground="{StaticResource ColorSecundario}"/>
                 <TextBlock Text="Registro de muestras"
@@ -270,7 +270,7 @@
                 </Border.Effect>
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-                        <TextBlock Text="PRIMER LISTADO" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource ColorSecundario}"/>
+                        <TextBlock Text="PRIMER LISTADO" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource ColorSecundario}"/>
                         <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                             <TextBlock Text="&#xE8FD;" Style="{StaticResource IconoMdl2}" FontSize="16"
                                        Foreground="{StaticResource ColorPrincipal}" Margin="0,0,8,0"/>
@@ -279,7 +279,7 @@
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
-                        <TextBlock Text="REGISTRAR O EDITAR TIPO" FontSize="10" FontWeight="SemiBold"
+                        <TextBlock Text="REGISTRAR O EDITAR TIPO" FontSize="13" FontWeight="SemiBold"
                                    Foreground="{StaticResource ColorSecundario}" Margin="0,0,0,6"/>
                         <TextBlock Text="Nombre del tipo *" FontWeight="SemiBold" Margin="0,0,0,4"/>
                         <TextBox x:Name="txtTipoNombre" Style="{StaticResource CampoTexto}" Margin="0,0,0,8"
@@ -297,15 +297,15 @@
                             </Grid.ColumnDefinitions>
                             <Button x:Name="btnNuevoTipo" Grid.Column="0" Style="{StaticResource BotonSecundario}"
                                     Padding="6,8" Click="btnNuevoTipo_Click" ToolTip="Preparar un tipo nuevo">
-                                <TextBlock Text="Nuevo" FontSize="12"/>
+                                <TextBlock Text="Nuevo" FontSize="13"/>
                             </Button>
                             <Button x:Name="btnGuardarTipo" Grid.Column="2" Style="{StaticResource BotonPrincipal}"
                                     Padding="6,8" Click="btnGuardarTipo_Click" ToolTip="Guardar el tipo seleccionado">
-                                <TextBlock Text="Guardar" FontSize="12" FontWeight="SemiBold"/>
+                                <TextBlock Text="Guardar" FontSize="13" FontWeight="SemiBold"/>
                             </Button>
                             <Button x:Name="btnEliminarTipo" Grid.Column="4" Style="{StaticResource BotonPeligro}"
                                     Padding="6,8" Click="btnEliminarTipo_Click" ToolTip="Eliminar el tipo seleccionado">
-                                <TextBlock Text="Eliminar" FontSize="12" FontWeight="SemiBold"/>
+                                <TextBlock Text="Eliminar" FontSize="13" FontWeight="SemiBold"/>
                             </Button>
                         </Grid>
                     </StackPanel>
@@ -362,7 +362,7 @@
                                                Margin="0,0,10,0"/>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding NombreMostrar}" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
-                                        <TextBlock Text="{Binding AreaMostrar}" FontSize="11" Foreground="{StaticResource ColorSecundario}"/>
+                                        <TextBlock Text="{Binding AreaMostrar}" FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
                                     </StackPanel>
                                     <Border Grid.Column="2"
                                             Background="{StaticResource ColorFondo}"
@@ -400,7 +400,7 @@
                             </StackPanel>
                         </Button>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="SEGUNDO LISTADO" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource ColorSecundario}"/>
+                            <TextBlock Text="SEGUNDO LISTADO" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource ColorSecundario}"/>
                             <TextBlock Text="Muestras registradas" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
@@ -434,8 +434,8 @@
 
                     <DockPanel DockPanel.Dock="Top" Margin="2,0,2,8">
                         <TextBlock x:Name="txtContador" DockPanel.Dock="Right" Text="0 registros"
-                                   FontSize="12" Foreground="{StaticResource ColorSecundario}"/>
-                        <TextBlock x:Name="txtFiltroTipo" Text="Todos los tipos" FontSize="12" Foreground="{StaticResource ColorSecundario}"/>
+                                   FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
+                        <TextBlock x:Name="txtFiltroTipo" Text="Todos los tipos" FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
                     </DockPanel>
 
                     <ListBox x:Name="lstMuestras" BorderThickness="0" Background="Transparent"
@@ -502,7 +502,7 @@
                                              Margin="4,0,10,0"/>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding Codigo}" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
-                                        <TextBlock Text="{Binding DescripcionLista}" FontSize="11" Foreground="{StaticResource ColorSecundario}"/>
+                                        <TextBlock Text="{Binding DescripcionLista}" FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
                                     </StackPanel>
                                     <Border x:Name="PastillaEstado" Grid.Column="2"
                                             Background="{StaticResource ColorNormalFondo}"
@@ -510,7 +510,7 @@
                                             Padding="8,3"
                                             VerticalAlignment="Center"
                                             Margin="8,0,6,0">
-                                        <TextBlock x:Name="TextoEstado" Text="{Binding Resultado}" FontSize="11" FontWeight="SemiBold"
+                                        <TextBlock x:Name="TextoEstado" Text="{Binding Resultado}" FontSize="13" FontWeight="SemiBold"
                                                    Foreground="{StaticResource ColorNormal}"/>
                                     </Border>
                                     <TextBlock Grid.Column="3" Text="&#xE76C;" Style="{StaticResource IconoMdl2}"
@@ -555,7 +555,7 @@
                         </Border>
                         <StackPanel VerticalAlignment="Center">
                             <TextBlock Text="EDITAR REGISTRO"
-                                       FontSize="10" FontWeight="SemiBold"
+                                       FontSize="13" FontWeight="SemiBold"
                                        Foreground="{StaticResource ColorSecundario}"/>
                             <TextBlock x:Name="txtTituloRegistro" Text="Nueva muestra"
                                        FontSize="18" FontWeight="SemiBold"
@@ -673,7 +673,7 @@
                                     <StackPanel>
                                         <TextBlock Text="Procesamiento urgente" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
                                         <TextBlock Text="Priorizar esta muestra en la cola de análisis"
-                                                   FontSize="11" Foreground="{StaticResource ColorSecundario}"/>
+                                                   FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
                                     </StackPanel>
                                 </CheckBox>
                             </Border>
