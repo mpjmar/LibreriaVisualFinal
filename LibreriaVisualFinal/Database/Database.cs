@@ -100,8 +100,6 @@ namespace LibreriaVisualFinal
             {
                 Ejecutar(conn, "ALTER TABLE Muestras ADD COLUMN VolumenMl REAL NOT NULL DEFAULT 0");
             }
-
-            Ejecutar(conn, "UPDATE Muestras SET VolumenMl = 5 WHERE VolumenMl = 0");
         }
 
         private static void Ejecutar(SQLiteConnection conn, string sql)

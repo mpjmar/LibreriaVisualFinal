@@ -335,7 +335,9 @@ namespace LibreriaVisualFinal
 
             txtObservaciones.Text = m.Observaciones;
             chkUrgente.IsChecked = m.Urgente;
-            txtVolumen.Text = m.VolumenMl.ToString("0.##", CultureInfo.CurrentCulture);
+            txtVolumen.Text = m.VolumenMl > 0
+                ? m.VolumenMl.ToString("0.##", CultureInfo.CurrentCulture)
+                : "";
         }
 
         // Limpia el formulario para crear una muestra nueva
@@ -404,15 +406,17 @@ namespace LibreriaVisualFinal
             if (string.IsNullOrWhiteSpace(txtNombre.Text) ||
                 string.IsNullOrWhiteSpace(txtCodigo.Text) ||
                 dpFecha.SelectedDate == null ||
-                cmbTipo.SelectedValue == null ||
-                string.IsNullOrWhiteSpace(txtVolumen.Text))
+                cmbTipo.SelectedValue == null)
             {
                 MessageBox.Show("Completa los campos obligatorios (*).", "Aviso",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
 
-            if (!TryObtenerVolumen(out double volumenMl))
+            // El volumen es opcional: vacío se guarda como 0
+            double volumenMl = 0;
+            if (!string.IsNullOrWhiteSpace(txtVolumen.Text) &&
+                !TryObtenerVolumen(out volumenMl))
             {
                 MessageBox.Show("El volumen debe ser un número mayor que 0.", "Aviso",
                     MessageBoxButton.OK, MessageBoxImage.Warning);

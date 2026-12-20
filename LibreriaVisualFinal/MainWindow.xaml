@@ -621,16 +621,16 @@
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*"/>
                                     <ColumnDefinition Width="12"/>
-                                    <ColumnDefinition Width="140"/>
+                                    <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
                                     <TextBlock Text="Tipo de muestra" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
-                                    <ComboBox x:Name="cmbTipo"
+                                    <ComboBox x:Name="cmbTipo" Height="36"
                                               DisplayMemberPath="NombreArea" SelectedValuePath="Id"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="Volumen (ml) *" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
-                                    <TextBox x:Name="txtVolumen" Style="{StaticResource CampoTexto}"
+                                    <TextBlock Text="Volumen (ml)" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                                    <TextBox x:Name="txtVolumen" Style="{StaticResource CampoTexto}" Height="36"
                                              ToolTip="Volumen de la muestra en mililitros"/>
                                 </StackPanel>
                             </Grid>
