@@ -11,18 +11,23 @@
         MinHeight="720"
         MinWidth="1100"
         WindowStartupLocation="CenterScreen"
-        Background="#F3F6F4"
+        Background="{DynamicResource ColorFondo}"
+        Foreground="{DynamicResource ColorTexto}"
         FontFamily="Segoe UI"
         FontSize="13"
         >
 
     <Window.Resources>
-        <SolidColorBrush x:Key="ColorFondo" Color="#F3F6F4"/>
+        <SolidColorBrush x:Key="ColorFondo" Color="#EFF5F3"/>
         <SolidColorBrush x:Key="ColorTarjeta" Color="#FFFFFF"/>
-        <SolidColorBrush x:Key="ColorBorde" Color="#E1E8E4"/>
-        <SolidColorBrush x:Key="ColorPrincipal" Color="#34766C"/>
-        <SolidColorBrush x:Key="ColorTexto" Color="#1C2B26"/>
-        <SolidColorBrush x:Key="ColorSecundario" Color="#6B7C74"/>
+        <SolidColorBrush x:Key="ColorBorde" Color="#E2E8E4"/>
+        <SolidColorBrush x:Key="ColorPrincipal" Color="#166D64"/>
+        <SolidColorBrush x:Key="ColorTexto" Color="#1A2D29"/>
+        <SolidColorBrush x:Key="ColorSecundario" Color="#7E918B"/>
+        <SolidColorBrush x:Key="ColorSeleccion" Color="#E5F0EC"/>
+        <SolidColorBrush x:Key="ColorNormal" Color="#2C7A64"/>
+        <SolidColorBrush x:Key="ColorRevision" Color="#C4842A"/>
+        <SolidColorBrush x:Key="ColorCritico" Color="#C85150"/>
         
         <Style TargetType="Button">
             <Setter Property="Padding" Value="12,8"/>
@@ -45,11 +50,11 @@
             <TextBlock Text="GESTIÓN DE LABORATORIO"
                        FontSize="10"
                        FontWeight="SemiBold"
-                       Foreground="#6B7C74"/>
+                       Foreground="{StaticResource ColorSecundario}"/>
             <TextBlock Text="Registro de muestras"
                        FontSize="26"
                        FontWeight="SemiBold"
-                       Foreground="#1C2B26"/>
+                       Foreground="{StaticResource ColorTexto}"/>
         </StackPanel>
 
         <Grid Grid.Row="1">
@@ -61,15 +66,15 @@
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <Border Grid.Column="0" Background="White" BorderBrush="#E1E8E4"
+            <Border Grid.Column="0" Background="{StaticResource ColorTarjeta}" BorderBrush="{StaticResource ColorBorde}"
                     BorderThickness="1" CornerRadius="14" Padding="14">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-                        <TextBlock Text="PRIMER LISTADO" FontSize="11" FontWeight="SemiBold" Foreground="#6B7C74"/>
+                        <TextBlock Text="PRIMER LISTADO" FontSize="11" FontWeight="SemiBold" Foreground="{StaticResource ColorSecundario}"/>
                         <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
                             <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE8FD;" FontSize="16"
-                                       Foreground="#1F6A56" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                            <TextBlock Text="Tipos de muestra" FontSize="18" FontWeight="SemiBold" Foreground="#1C2B26"/>
+                                       Foreground="{StaticResource ColorPrincipal}" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock Text="Tipos de muestra" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
                         </StackPanel>
                     </StackPanel>
 
@@ -83,6 +88,7 @@
                                 <Setter Property="Background" Value="Transparent"/>
                                 <Setter Property="BorderBrush" Value="Transparent"/>
                                 <Setter Property="BorderThickness" Value="1"/>
+                                <Setter Property="Foreground" Value="{StaticResource ColorTexto}"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="ListBoxItem">
@@ -94,19 +100,19 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="ItemBorder" Property="Background" Value="#EDF6F1"/>
-                                                    <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#D4E7DF"/>
+                                                    <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ColorSeleccion}"/>
+                                                    <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource ColorBorde}"/>
                                                 </Trigger>
                                                 <Trigger Property="IsSelected" Value="True">
-                                                    <Setter TargetName="ItemBorder" Property="Background" Value="#E5F1EC"/>
-                                                    <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#C9DED6"/>
+                                                    <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ColorSeleccion}"/>
+                                                    <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource ColorPrincipal}"/>
                                                 </Trigger>
                                                 <MultiTrigger>
                                                     <MultiTrigger.Conditions>
                                                         <Condition Property="IsSelected" Value="True"/>
                                                         <Condition Property="IsMouseOver" Value="True"/>
                                                     </MultiTrigger.Conditions>
-                                                    <Setter TargetName="ItemBorder" Property="Background" Value="#DCECE5"/>
+                                                    <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ColorSeleccion}"/>
                                                 </MultiTrigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -122,10 +128,11 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding NombreMostrar}" FontWeight="SemiBold"/>
-                                        <TextBlock Text="{Binding AreaMostrar}" FontSize="11" Foreground="#6B7C74"/>
+                                        <TextBlock Text="{Binding NombreMostrar}" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
+                                        <TextBlock Text="{Binding AreaMostrar}" FontSize="11" Foreground="{StaticResource ColorSecundario}"/>
                                     </StackPanel>
                                     <TextBlock Grid.Column="1" Text="{Binding Cantidad}" FontWeight="SemiBold"
+                                               Foreground="{StaticResource ColorTexto}"
                                                VerticalAlignment="Center" Margin="12,0,0,0"/>
                                 </Grid>
                             </DataTemplate>
@@ -134,12 +141,12 @@
                 </DockPanel>
             </Border>
 
-            <Border Grid.Column="2" Background="White" BorderBrush="#E1E8E4"
+            <Border Grid.Column="2" Background="{StaticResource ColorTarjeta}" BorderBrush="{StaticResource ColorBorde}"
                     BorderThickness="1" CornerRadius="14" Padding="14">
                 <DockPanel>
                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
                         <Button x:Name="btnNueva" DockPanel.Dock="Right" Width="122" Height="50" Padding="10,6" Margin="8,0,0,0"
-                                Background="{StaticResource ColorPrincipal}" Foreground="White"
+                                Background="{StaticResource ColorPrincipal}" Foreground="{StaticResource ColorTarjeta}"
                                 Click="btnNueva_Click">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
@@ -150,14 +157,12 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="ButtonBorder" Property="Background" Value="#EDF6F1"/>
-                                            <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#D4E7DF"/>
-                                            <Setter TargetName="ButtonBorder" Property="BorderThickness" Value="1"/>
-                                            <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="#1F6A56"/>
+                                            <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource ColorPrincipal}"/>
+                                            <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="{StaticResource ColorTarjeta}"/>
                                         </Trigger>
                                         <Trigger Property="IsPressed" Value="True">
-                                            <Setter TargetName="ButtonBorder" Property="Background" Value="#24564E"/>
-                                            <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="White"/>
+                                            <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource ColorPrincipal}"/>
+                                            <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="{StaticResource ColorTarjeta}"/>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -169,19 +174,22 @@
                             </StackPanel>
                         </Button>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="SEGUNDO LISTADO" FontSize="10" FontWeight="SemiBold" Foreground="#6B7C74"/>
-                            <TextBlock Text="Muestras registradas" FontSize="18" FontWeight="SemiBold" Foreground="#1C2B26" TextWrapping="Wrap"/>
+                            <TextBlock Text="SEGUNDO LISTADO" FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource ColorSecundario}"/>
+                            <TextBlock Text="Muestras registradas" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
 
                     <TextBox x:Name="txtBuscar" DockPanel.Dock="Top" Margin="0,0,0,8" Padding="8,6"
+                             Background="{StaticResource ColorTarjeta}"
+                             BorderBrush="{StaticResource ColorBorde}"
+                             Foreground="{StaticResource ColorTexto}"
                              TextChanged="txtBuscar_TextChanged"
                              ToolTip="Buscar por nombre, código o tipo"/>
 
                     <DockPanel DockPanel.Dock="Top" Margin="2,0,2,8">
                         <TextBlock x:Name="txtContador" DockPanel.Dock="Right" Text="0 registros"
-                                   FontSize="12" Foreground="#6B7C74"/>
-                        <TextBlock x:Name="txtFiltroTipo" Text="Todos los tipos" FontSize="12" Foreground="#6B7C74"/>
+                                   FontSize="12" Foreground="{StaticResource ColorSecundario}"/>
+                        <TextBlock x:Name="txtFiltroTipo" Text="Todos los tipos" FontSize="12" Foreground="{StaticResource ColorSecundario}"/>
                     </DockPanel>
 
                     <ListBox x:Name="lstMuestras" BorderThickness="0" Background="Transparent"
@@ -196,6 +204,7 @@
                                 <Setter Property="Background" Value="Transparent"/>
                                 <Setter Property="BorderBrush" Value="Transparent"/>
                                 <Setter Property="BorderThickness" Value="1"/>
+                                <Setter Property="Foreground" Value="{StaticResource ColorTexto}"/>
                                 <Setter Property="Template">
                                     <Setter.Value>
                                         <ControlTemplate TargetType="ListBoxItem">
@@ -207,19 +216,19 @@
                                             </Border>
                                             <ControlTemplate.Triggers>
                                                 <Trigger Property="IsMouseOver" Value="True">
-                                                    <Setter TargetName="ItemBorder" Property="Background" Value="#EDF6F1"/>
-                                                    <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#D4E7DF"/>
+                                                    <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ColorSeleccion}"/>
+                                                    <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource ColorBorde}"/>
                                                 </Trigger>
                                                 <Trigger Property="IsSelected" Value="True">
-                                                    <Setter TargetName="ItemBorder" Property="Background" Value="#E5F1EC"/>
-                                                    <Setter TargetName="ItemBorder" Property="BorderBrush" Value="#C9DED6"/>
+                                                    <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ColorSeleccion}"/>
+                                                    <Setter TargetName="ItemBorder" Property="BorderBrush" Value="{StaticResource ColorPrincipal}"/>
                                                 </Trigger>
                                                 <MultiTrigger>
                                                     <MultiTrigger.Conditions>
                                                         <Condition Property="IsSelected" Value="True"/>
                                                         <Condition Property="IsMouseOver" Value="True"/>
                                                     </MultiTrigger.Conditions>
-                                                    <Setter TargetName="ItemBorder" Property="Background" Value="#DCECE5"/>
+                                                    <Setter TargetName="ItemBorder" Property="Background" Value="{StaticResource ColorSeleccion}"/>
                                                 </MultiTrigger>
                                             </ControlTemplate.Triggers>
                                         </ControlTemplate>
@@ -236,19 +245,19 @@
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
                                     <StackPanel>
-                                        <TextBlock Text="{Binding Codigo}" FontWeight="SemiBold"/>
-                                        <TextBlock Text="{Binding DescripcionLista}" FontSize="11" Foreground="#6B7C74"/>
+                                        <TextBlock Text="{Binding Codigo}" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
+                                        <TextBlock Text="{Binding DescripcionLista}" FontSize="11" Foreground="{StaticResource ColorSecundario}"/>
                                     </StackPanel>
                                     <TextBlock Grid.Column="1" Text="{Binding Resultado}" FontWeight="SemiBold" VerticalAlignment="Center">
                                         <TextBlock.Style>
                                             <Style TargetType="TextBlock">
-                                                <Setter Property="Foreground" Value="#1F6A56"/>
+                                                <Setter Property="Foreground" Value="{StaticResource ColorNormal}"/>
                                                 <Style.Triggers>
                                                     <DataTrigger Binding="{Binding Resultado}" Value="En revisión">
-                                                        <Setter Property="Foreground" Value="#C4842A"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource ColorRevision}"/>
                                                     </DataTrigger>
                                                     <DataTrigger Binding="{Binding Resultado}" Value="Crítico">
-                                                        <Setter Property="Foreground" Value="#C24B4B"/>
+                                                        <Setter Property="Foreground" Value="{StaticResource ColorCritico}"/>
                                                     </DataTrigger>
                                                 </Style.Triggers>
                                             </Style>
@@ -262,19 +271,19 @@
                 </DockPanel>
             </Border>
 
-            <Border Grid.Column="4" Background="White" BorderBrush="#E1E8E4"
+            <Border Grid.Column="4" Background="{StaticResource ColorTarjeta}" BorderBrush="{StaticResource ColorBorde}"
                     BorderThickness="1" CornerRadius="14" Padding="16">
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
                         <TextBlock Text="EDITAR REGISTRO"
-                                   FontSize="10" FontWeight="SemiBold" Foreground="#6B7C74"/>
+                                   FontSize="10" FontWeight="SemiBold" Foreground="{StaticResource ColorSecundario}"/>
                         <TextBlock x:Name="txtTituloRegistro" Text="Nueva muestra"
-                                   FontSize="18" FontWeight="SemiBold" Foreground="#1C2B26"/>
+                                   FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" Margin="0,12,0,0">
                         <Button x:Name="btnGuardar" Padding="14,8" Margin="0,0,8,0"
-                                Background="#1F6A56" Foreground="White" Click="btnGuardar_Click">
+                                Background="{StaticResource ColorPrincipal}" Foreground="{StaticResource ColorTarjeta}" Click="btnGuardar_Click">
                             <Button.Template>
                                 <ControlTemplate TargetType="Button">
                                     <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8">
@@ -284,14 +293,12 @@
                                     </Border>
                                     <ControlTemplate.Triggers>
                                         <Trigger Property="IsMouseOver" Value="True">
-                                            <Setter TargetName="ButtonBorder" Property="Background" Value="#EDF6F1"/>
-                                            <Setter TargetName="ButtonBorder" Property="BorderBrush" Value="#D4E7DF"/>
-                                            <Setter TargetName="ButtonBorder" Property="BorderThickness" Value="1"/>
-                                            <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="#1F6A56"/>
+                                            <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource ColorPrincipal}"/>
+                                            <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="{StaticResource ColorTarjeta}"/>
                                         </Trigger>
                                         <Trigger Property="IsPressed" Value="True">
-                                            <Setter TargetName="ButtonBorder" Property="Background" Value="#24564E"/>
-                                            <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="White"/>
+                                            <Setter TargetName="ButtonBorder" Property="Background" Value="{StaticResource ColorPrincipal}"/>
+                                            <Setter TargetName="ContentHost" Property="TextElement.Foreground" Value="{StaticResource ColorTarjeta}"/>
                                         </Trigger>
                                     </ControlTemplate.Triggers>
                                 </ControlTemplate>
@@ -301,14 +308,18 @@
                                 <TextBlock Text="Guardar" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
-                        <Button x:Name="btnLimpiar" Padding="14,8" Margin="0,0,8,0" Click="btnLimpiar_Click">
+                        <Button x:Name="btnLimpiar" Padding="14,8" Margin="0,0,8,0"
+                                Background="{StaticResource ColorTarjeta}"
+                                BorderBrush="{StaticResource ColorBorde}"
+                                Foreground="{StaticResource ColorTexto}"
+                                Click="btnLimpiar_Click">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE894;" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Limpiar" VerticalAlignment="Center"/>
                             </StackPanel>
                         </Button>
                         <Button x:Name="btnEliminar" Padding="14,8"
-                                Background="#C24B4B" Foreground="White" Click="btnEliminar_Click">
+                                Background="{StaticResource ColorCritico}" Foreground="{StaticResource ColorTarjeta}" Click="btnEliminar_Click">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE74D;" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                 <TextBlock Text="Eliminar" VerticalAlignment="Center"/>
@@ -318,8 +329,11 @@
 
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
-                            <TextBlock Text="Nombre de la muestra *" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                            <TextBox x:Name="txtNombre" Text="" Margin="0,0,0,10" Padding="6"/>
+                            <TextBlock Text="Nombre de la muestra *" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                            <TextBox x:Name="txtNombre" Text="" Margin="0,0,0,10" Padding="6"
+                                     Background="{StaticResource ColorTarjeta}"
+                                     BorderBrush="{StaticResource ColorBorde}"
+                                     Foreground="{StaticResource ColorTexto}"/>
 
                             <Grid Margin="0,0,0,10">
                                 <Grid.ColumnDefinitions>
@@ -328,53 +342,70 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
-                                    <TextBlock Text="Código de muestra *" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                                    <TextBox x:Name="txtCodigo" Text="" Padding="6"/>
+                                    <TextBlock Text="Código de muestra *" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                                    <TextBox x:Name="txtCodigo" Text="" Padding="6"
+                                             Background="{StaticResource ColorTarjeta}"
+                                             BorderBrush="{StaticResource ColorBorde}"
+                                             Foreground="{StaticResource ColorTexto}"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="Fecha de recepción *" FontWeight="SemiBold" Margin="0,0,0,4"/>
-                                    <DatePicker x:Name="dpFecha" Height="30"/>
+                                    <TextBlock Text="Fecha de recepción *" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                                    <DatePicker x:Name="dpFecha" Height="30"
+                                                Background="{StaticResource ColorTarjeta}"
+                                                BorderBrush="{StaticResource ColorBorde}"
+                                                Foreground="{StaticResource ColorTexto}"/>
                                 </StackPanel>
                             </Grid>
 
-                            <TextBlock Text="Tipo de muestra" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock Text="Tipo de muestra" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
                             <ComboBox x:Name="cmbTipo" Margin="0,0,0,10"
+                                      Background="{StaticResource ColorTarjeta}"
+                                      BorderBrush="{StaticResource ColorBorde}"
+                                      Foreground="{StaticResource ColorTexto}"
                                       DisplayMemberPath="NombreArea" SelectedValuePath="Id"/>
 
-                            <TextBlock Text="Resultado del análisis" FontWeight="SemiBold" Margin="0,0,0,4" FontSize="13"/>
+                            <TextBlock Text="Resultado del análisis" FontWeight="SemiBold" Margin="0,0,0,4" FontSize="13" Foreground="{StaticResource ColorTexto}"/>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
-                                <Border BorderBrush="#E1E8E4" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,8,0">
+                                <Border BorderBrush="{StaticResource ColorBorde}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,8,0"
+                                        Background="{StaticResource ColorTarjeta}">
                                     <RadioButton x:Name="rbNormal" Content="Normal" GroupName="Resultado" IsChecked="True"
-                                                 Foreground="#1F6A56" FontWeight="SemiBold" VerticalContentAlignment="Center"/>
+                                                 Foreground="{StaticResource ColorNormal}" FontWeight="SemiBold" VerticalContentAlignment="Center"/>
                                 </Border>
-                                <Border BorderBrush="#E1E8E4" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,8,0">
+                                <Border BorderBrush="{StaticResource ColorBorde}" BorderThickness="1" CornerRadius="8" Padding="10,8" Margin="0,0,8,0"
+                                        Background="{StaticResource ColorTarjeta}">
                                     <RadioButton x:Name="rbRevision" Content="En revisión" GroupName="Resultado"
-                                                 Foreground="#C4842A" FontWeight="SemiBold" VerticalContentAlignment="Center"/>
+                                                 Foreground="{StaticResource ColorRevision}" FontWeight="SemiBold" VerticalContentAlignment="Center"/>
                                 </Border>
-                                <Border BorderBrush="#E1E8E4" BorderThickness="1" CornerRadius="8" Padding="10,8">
+                                <Border BorderBrush="{StaticResource ColorBorde}" BorderThickness="1" CornerRadius="8" Padding="10,8"
+                                        Background="{StaticResource ColorTarjeta}">
                                     <RadioButton x:Name="rbCritico" Content="Crítico" GroupName="Resultado"
-                                                 Foreground="#C24B4B" FontWeight="SemiBold" VerticalContentAlignment="Center"/>
+                                                 Foreground="{StaticResource ColorCritico}" FontWeight="SemiBold" VerticalContentAlignment="Center"/>
                                 </Border>
                             </StackPanel>
 
-                            <TextBlock Text="Reactivos utilizados" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <TextBlock Text="Reactivos utilizados" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
                             <WrapPanel Margin="0,0,0,10">
-                                <CheckBox x:Name="chkEDTA" Content="EDTA" Margin="0,0,16,6"/>
-                                <CheckBox x:Name="chkReactivoA" Content="Reactivo A" Margin="0,0,16,6"/>
-                                <CheckBox x:Name="chkTira" Content="Tira reactiva" Margin="0,0,16,6"/>
-                                <CheckBox x:Name="chkFormol" Content="Formol" Margin="0,0,16,6"/>
+                                <CheckBox x:Name="chkEDTA" Content="EDTA" Margin="0,0,16,6" Foreground="{StaticResource ColorTexto}"/>
+                                <CheckBox x:Name="chkReactivoA" Content="Reactivo A" Margin="0,0,16,6" Foreground="{StaticResource ColorTexto}"/>
+                                <CheckBox x:Name="chkTira" Content="Tira reactiva" Margin="0,0,16,6" Foreground="{StaticResource ColorTexto}"/>
+                                <CheckBox x:Name="chkFormol" Content="Formol" Margin="0,0,16,6" Foreground="{StaticResource ColorTexto}"/>
                             </WrapPanel>
 
                             <TextBox x:Name="txtObservaciones" Text="" Height="70" TextWrapping="Wrap" AcceptsReturn="True"
-                                     VerticalScrollBarVisibility="Auto" Margin="0,0,0,10" Padding="6"/>
+                                     VerticalScrollBarVisibility="Auto" Margin="0,0,0,10" Padding="6"
+                                     Background="{StaticResource ColorTarjeta}"
+                                     BorderBrush="{StaticResource ColorBorde}"
+                                     Foreground="{StaticResource ColorTexto}"/>
 
-                            <Border BorderBrush="#E1E8E4" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,4,0,0">
+                            <Border BorderBrush="{StaticResource ColorBorde}" BorderThickness="1" CornerRadius="8" Padding="10" Margin="0,4,0,0"
+                                    Background="{StaticResource ColorSeleccion}">
                                 <CheckBox x:Name="chkUrgente" VerticalContentAlignment="Top"
+                                          Foreground="{StaticResource ColorTexto}"
                                           ToolTip="Priorizar esta muestra en la cola de análisis">
                                     <StackPanel>
-                                        <TextBlock Text="Procesamiento urgente" FontWeight="SemiBold"/>
+                                        <TextBlock Text="Procesamiento urgente" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
                                         <TextBlock Text="Priorizar esta muestra en la cola de análisis"
-                                                   FontSize="11" Foreground="#6B7C74"/>
+                                                   FontSize="11" Foreground="{StaticResource ColorSecundario}"/>
                                     </StackPanel>
                                 </CheckBox>
                             </Border>
