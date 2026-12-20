@@ -38,14 +38,14 @@
         </Border>
     </ControlTemplate>
 
-    <Style x:Key="BotonBase" TargetType="Button">
+    <Style TargetType="Button">
         <Setter Property="Padding" Value="14,10"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="BorderThickness" Value="0"/>
         <Setter Property="Template" Value="{StaticResource PlantillaBoton}"/>
     </Style>
 
-    <Style x:Key="BotonPrincipal" TargetType="Button" BasedOn="{StaticResource BotonBase}">
+    <Style x:Key="BotonPrincipal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="{StaticResource ColorPrincipal}"/>
         <Setter Property="Foreground" Value="{StaticResource ColorTarjeta}"/>
         <Style.Triggers>
@@ -58,7 +58,7 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="BotonSecundario" TargetType="Button" BasedOn="{StaticResource BotonBase}">
+    <Style x:Key="BotonSecundario" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="{StaticResource ColorTarjeta}"/>
         <Setter Property="Foreground" Value="{StaticResource ColorTexto}"/>
         <Setter Property="BorderBrush" Value="{StaticResource ColorBorde}"/>
@@ -73,7 +73,7 @@
         </Style.Triggers>
     </Style>
 
-    <Style x:Key="BotonPeligro" TargetType="Button" BasedOn="{StaticResource BotonBase}">
+    <Style x:Key="BotonPeligro" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
         <Setter Property="Background" Value="{StaticResource ColorCritico}"/>
         <Setter Property="Foreground" Value="{StaticResource ColorTarjeta}"/>
         <Style.Triggers>
