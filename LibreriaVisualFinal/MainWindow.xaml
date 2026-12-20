@@ -33,14 +33,8 @@
                            HorizontalAlignment="Center"/>
             </Border>
             <StackPanel VerticalAlignment="Center">
-                <TextBlock Text="GESTIÓN DE LABORATORIO"
-                           FontSize="13"
-                           FontWeight="SemiBold"
-                           Foreground="{StaticResource ColorSecundario}"/>
-                <TextBlock Text="Registro de muestras"
-                           FontSize="26"
-                           FontWeight="SemiBold"
-                           Foreground="{StaticResource ColorTexto}"/>
+                <TextBlock Text="GESTIÓN DE LABORATORIO" Style="{StaticResource Subtitulo}"/>
+                <TextBlock Text="Registro de muestras" Style="{StaticResource TituloVentana}"/>
             </StackPanel>
         </StackPanel>
 
@@ -64,11 +58,11 @@
                 </Border.Effect>
                 <DockPanel>
                     <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-                        <TextBlock Text="PRIMER LISTADO" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource ColorSecundario}"/>
+                        <TextBlock Text="PRIMER LISTADO" Style="{StaticResource Subtitulo}"/>
                         <StackPanel Orientation="Horizontal" Margin="0,4,0,0">
                             <TextBlock Text="&#xE8FD;" Style="{StaticResource IconoMdl2}" FontSize="16"
                                        Foreground="{StaticResource ColorPrincipal}" Margin="0,0,8,0"/>
-                            <TextBlock Text="Tipos de muestra" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
+                            <TextBlock Text="Tipos de muestra" Style="{StaticResource TituloPanel}"/>
                         </StackPanel>
                     </StackPanel>
 
@@ -76,13 +70,13 @@
                         <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                             <TextBlock Text="&#xE70F;" Style="{StaticResource IconoMdl2}" FontSize="14"
                                        Foreground="{StaticResource ColorPrincipal}" Margin="0,0,6,0"/>
-                            <TextBlock x:Name="txtTituloTipo" Text="NUEVO TIPO" FontSize="13" FontWeight="SemiBold"
-                                       Foreground="{StaticResource ColorSecundario}" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="txtTituloTipo" Text="NUEVO TIPO" Style="{StaticResource Subtitulo}"
+                                       VerticalAlignment="Center"/>
                         </StackPanel>
-                        <TextBlock Text="Nombre del tipo *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBlock Text="Nombre del tipo *" Style="{StaticResource EtiquetaCampo}"/>
                         <TextBox x:Name="txtTipoNombre" Style="{StaticResource CampoTexto}" Margin="0,0,0,8"
                                  ToolTip="Nombre del tipo de muestra"/>
-                        <TextBlock Text="Área *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBlock Text="Área *" Style="{StaticResource EtiquetaCampo}"/>
                         <TextBox x:Name="txtTipoArea" Style="{StaticResource CampoTexto}" Margin="0,0,0,8"
                                  ToolTip="Área del laboratorio asociada al tipo"/>
                         <Grid>
@@ -172,8 +166,8 @@
                                                    HorizontalAlignment="Center"/>
                                     </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding NombreMostrar}" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
-                                        <TextBlock Text="{Binding AreaMostrar}" FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
+                                        <TextBlock Text="{Binding NombreMostrar}" Style="{StaticResource TextoLista}"/>
+                                        <TextBlock Text="{Binding AreaMostrar}" Style="{StaticResource TextoSecundario}"/>
                                     </StackPanel>
                                     <Border Grid.Column="2"
                                             Background="{StaticResource ColorFondo}"
@@ -181,7 +175,7 @@
                                             Padding="7,2"
                                             VerticalAlignment="Center"
                                             Margin="8,0,0,0">
-                                        <TextBlock Text="{Binding Cantidad}" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
+                                        <TextBlock Text="{Binding Cantidad}" Style="{StaticResource TextoLista}"/>
                                     </Border>
                                 </Grid>
                             </DataTemplate>
@@ -211,8 +205,8 @@
                             </StackPanel>
                         </Button>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="SEGUNDO LISTADO" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource ColorSecundario}"/>
-                            <TextBlock Text="Muestras registradas" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}" TextWrapping="Wrap"/>
+                            <TextBlock Text="SEGUNDO LISTADO" Style="{StaticResource Subtitulo}"/>
+                            <TextBlock Text="Muestras registradas" Style="{StaticResource TituloPanel}" TextWrapping="Wrap"/>
                         </StackPanel>
                     </DockPanel>
 
@@ -248,8 +242,8 @@
 
                     <DockPanel DockPanel.Dock="Top" Margin="2,0,2,8">
                         <TextBlock x:Name="txtContador" DockPanel.Dock="Right" Text="0 registros"
-                                   FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
-                        <TextBlock x:Name="txtFiltroTipo" Text="Todos los tipos" FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
+                                   Style="{StaticResource TextoSecundario}"/>
+                        <TextBlock x:Name="txtFiltroTipo" Text="Todos los tipos" Style="{StaticResource TextoSecundario}"/>
                     </DockPanel>
 
                     <ListBox x:Name="lstMuestras" BorderThickness="0" Background="Transparent"
@@ -315,8 +309,8 @@
                                              VerticalAlignment="Center"
                                              Margin="4,0,10,0"/>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
-                                        <TextBlock Text="{Binding Codigo}" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
-                                        <TextBlock Text="{Binding DescripcionLista}" FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
+                                        <TextBlock Text="{Binding Codigo}" Style="{StaticResource TextoLista}"/>
+                                        <TextBlock Text="{Binding DescripcionLista}" Style="{StaticResource TextoSecundario}"/>
                                     </StackPanel>
                                     <Border x:Name="PastillaEstado" Grid.Column="2"
                                             Background="{StaticResource ColorNormalFondo}"
@@ -368,12 +362,8 @@
                                        HorizontalAlignment="Center"/>
                         </Border>
                         <StackPanel VerticalAlignment="Center">
-                            <TextBlock Text="EDITAR REGISTRO"
-                                       FontSize="13" FontWeight="SemiBold"
-                                       Foreground="{StaticResource ColorSecundario}"/>
-                            <TextBlock x:Name="txtTituloRegistro" Text="Nueva muestra"
-                                       FontSize="18" FontWeight="SemiBold"
-                                       Foreground="{StaticResource ColorTexto}"/>
+                            <TextBlock Text="EDITAR REGISTRO" Style="{StaticResource Subtitulo}"/>
+                            <TextBlock x:Name="txtTituloRegistro" Text="Nueva muestra" Style="{StaticResource TituloPanel}"/>
                         </StackPanel>
                     </StackPanel>
 
@@ -413,7 +403,7 @@
 
                     <ScrollViewer VerticalScrollBarVisibility="Auto">
                         <StackPanel>
-                            <TextBlock Text="Nombre de la muestra *" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                            <TextBlock Text="Nombre de la muestra *" Style="{StaticResource EtiquetaCampo}"/>
                             <TextBox x:Name="txtNombre" Text="" Margin="0,0,0,10" Style="{StaticResource CampoTexto}"/>
 
                             <Grid Margin="0,0,0,10">
@@ -423,11 +413,11 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
-                                    <TextBlock Text="Código de muestra *" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                                    <TextBlock Text="Código de muestra *" Style="{StaticResource EtiquetaCampo}"/>
                                     <TextBox x:Name="txtCodigo" Text="" Style="{StaticResource CampoTexto}"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="Fecha de recepción *" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                                    <TextBlock Text="Fecha de recepción *" Style="{StaticResource EtiquetaCampo}"/>
                                     <DatePicker x:Name="dpFecha"/>
                                 </StackPanel>
                             </Grid>
@@ -439,18 +429,18 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
-                                    <TextBlock Text="Tipo de muestra" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                                    <TextBlock Text="Tipo de muestra" Style="{StaticResource EtiquetaCampo}"/>
                                     <ComboBox x:Name="cmbTipo"
                                               DisplayMemberPath="NombreArea" SelectedValuePath="Id"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
-                                    <TextBlock Text="Volumen (ml)" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                                    <TextBlock Text="Volumen (ml)" Style="{StaticResource EtiquetaCampo}"/>
                                     <TextBox x:Name="txtVolumen" Style="{StaticResource CampoTexto}"
                                              ToolTip="Volumen de la muestra en mililitros"/>
                                 </StackPanel>
                             </Grid>
 
-                            <TextBlock Text="Resultado del análisis" FontWeight="SemiBold" Margin="0,0,0,6" Foreground="{StaticResource ColorTexto}"/>
+                            <TextBlock Text="Resultado del análisis" Style="{StaticResource EtiquetaGrupo}"/>
                             <UniformGrid Columns="3" Margin="0,0,0,12">
                                 <RadioButton x:Name="rbNormal" Content="Normal" GroupName="Resultado" IsChecked="True"
                                              Style="{StaticResource RadioPastilla}"
@@ -465,7 +455,7 @@
                                              Foreground="{StaticResource ColorCritico}"/>
                             </UniformGrid>
 
-                            <TextBlock Text="Reactivos utilizados" FontWeight="SemiBold" Margin="0,0,0,6" Foreground="{StaticResource ColorTexto}"/>
+                            <TextBlock Text="Reactivos utilizados" Style="{StaticResource EtiquetaGrupo}"/>
                             <UniformGrid Columns="2" Margin="0,0,0,12">
                                 <CheckBox x:Name="chkEDTA" Content="EDTA" Margin="0,0,8,8"/>
                                 <CheckBox x:Name="chkReactivoA" Content="Reactivo A" Margin="0,0,0,8"/>
@@ -473,7 +463,7 @@
                                 <CheckBox x:Name="chkFormol" Content="Formol" Margin="0,0,0,8"/>
                             </UniformGrid>
 
-                            <TextBlock Text="Observaciones" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                            <TextBlock Text="Observaciones" Style="{StaticResource EtiquetaCampo}"/>
                             <TextBox x:Name="txtObservaciones" Text="" Height="78" TextWrapping="Wrap" AcceptsReturn="True"
                                      Padding="10,8" VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Margin="0,0,0,10"
                                      Style="{StaticResource CampoTexto}"/>
@@ -483,9 +473,9 @@
                                 <CheckBox x:Name="chkUrgente" VerticalContentAlignment="Top"
                                           ToolTip="Priorizar esta muestra en la cola de análisis">
                                     <StackPanel>
-                                        <TextBlock Text="Procesamiento urgente" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
+                                        <TextBlock Text="Procesamiento urgente" Style="{StaticResource TextoLista}"/>
                                         <TextBlock Text="Priorizar esta muestra en la cola de análisis"
-                                                   FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
+                                                   Style="{StaticResource TextoSecundario}"/>
                                     </StackPanel>
                                 </CheckBox>
                             </Border>
