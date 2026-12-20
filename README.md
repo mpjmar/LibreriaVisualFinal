@@ -109,13 +109,25 @@ Tipografía: Segoe UI, tamaño base 14. Títulos en negrita. Márgenes y separac
 
 ## Capturas de pantalla
 
-```markdown
+### Listado principal
+
 ![Listado principal](capturas/01-listado-principal.png)
+
+### Listado secundario
+
 ![Listado secundario](capturas/02-listado-secundario.png)
+
+### Panel de edición
+
 ![Panel de edición](capturas/03-panel-edicion.png)
+
+### Búsqueda
+
 ![Búsqueda](capturas/04-busqueda.png)
-![CRUD](capturas/05-crud.png)
-```
+
+### CRUD
+
+![CRUD](capturas/05-CRUD.png)
 
 ## Cómo ejecutar el proyecto
 
