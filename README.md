@@ -109,16 +109,6 @@ Tipografía: Segoe UI, tamaño base 14. Títulos en negrita. Márgenes y separac
 
 ## Capturas de pantalla
 
-Haz las capturas con la aplicación en ejecución y guárdalas en la carpeta `capturas/` con estos nombres. Después descomenta o deja las imágenes en este README.
-
-1. `capturas/01-listado-principal.png` — listado de tipos de muestra  
-2. `capturas/02-listado-secundario.png` — muestras del tipo seleccionado  
-3. `capturas/03-panel-edicion.png` — formulario con una muestra cargada  
-4. `capturas/04-busqueda.png` — búsqueda o filtro aplicado  
-5. `capturas/05-crud.png` — alta, edición o baja, con el `MessageBox` de confirmación o de éxito  
-
-Cuando estén hechas, puedes insertarlas así:
-
 ```markdown
 ![Listado principal](capturas/01-listado-principal.png)
 ![Listado secundario](capturas/02-listado-secundario.png)
@@ -153,8 +143,3 @@ LibreriaVisualFinal/
   Database/Database.cs
 ```
 
-## Notas
-
-- Cerrar Visual Studio antes de comprimir la entrega.
-- No hace falta incluir `bin/`, `obj/` ni `.vs/`.
-- El ZIP de entrega debe llamarse `Apellido_Nombre_ProyectoWPF.zip`.
