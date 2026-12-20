@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.SQLite;
+using System.Globalization;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
@@ -106,7 +107,7 @@ namespace LibreriaVisualFinal
 
                 string sql = @"SELECT m.Id, m.Nombre, m.Codigo, m.FechaRecepcion, m.TipoId,
                                       t.Nombre AS TipoNombre, m.Resultado, m.Reactivos,
-                                      m.Observaciones, m.Urgente
+                                      m.Observaciones, m.Urgente, m.VolumenMl
                                FROM Muestras m
                                JOIN TiposMuestra t ON m.TipoId = t.Id
                                WHERE (@tipoId IS NULL OR m.TipoId = @tipoId)
@@ -133,7 +134,8 @@ namespace LibreriaVisualFinal
                                 Resultado = rd["Resultado"].ToString(),
                                 Reactivos = rd["Reactivos"] == DBNull.Value ? "" : rd["Reactivos"].ToString(),
                                 Observaciones = rd["Observaciones"] == DBNull.Value ? "" : rd["Observaciones"].ToString(),
-                                Urgente = Convert.ToInt32(rd["Urgente"]) == 1
+                                Urgente = Convert.ToInt32(rd["Urgente"]) == 1,
+                                VolumenMl = rd["VolumenMl"] == DBNull.Value ? 0 : Convert.ToDouble(rd["VolumenMl"])
                             });
                         }
                     }
@@ -333,6 +335,7 @@ namespace LibreriaVisualFinal
 
             txtObservaciones.Text = m.Observaciones;
             chkUrgente.IsChecked = m.Urgente;
+            txtVolumen.Text = m.VolumenMl.ToString("0.##", CultureInfo.CurrentCulture);
         }
 
         // Limpia el formulario para crear una muestra nueva
@@ -354,6 +357,7 @@ namespace LibreriaVisualFinal
             chkFormol.IsChecked = false;
             txtObservaciones.Text = "";
             chkUrgente.IsChecked = false;
+            txtVolumen.Text = "";
         }
 
         private void btnNueva_Click(object sender, RoutedEventArgs e)
@@ -375,6 +379,14 @@ namespace LibreriaVisualFinal
             return "Normal";
         }
 
+        // Valida el volumen: admite coma o punto decimal
+        private bool TryObtenerVolumen(out double volumen)
+        {
+            string texto = txtVolumen.Text.Trim().Replace(',', '.');
+            return double.TryParse(texto, NumberStyles.Any, CultureInfo.InvariantCulture, out volumen)
+                   && volumen > 0;
+        }
+
         // Devuelve los reactivos marcados como texto separado por comas
         private string ObtenerReactivos()
         {
@@ -392,9 +404,17 @@ namespace LibreriaVisualFinal
             if (string.IsNullOrWhiteSpace(txtNombre.Text) ||
                 string.IsNullOrWhiteSpace(txtCodigo.Text) ||
                 dpFecha.SelectedDate == null ||
-                cmbTipo.SelectedValue == null)
+                cmbTipo.SelectedValue == null ||
+                string.IsNullOrWhiteSpace(txtVolumen.Text))
             {
                 MessageBox.Show("Completa los campos obligatorios (*).", "Aviso",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (!TryObtenerVolumen(out double volumenMl))
+            {
+                MessageBox.Show("El volumen debe ser un número mayor que 0.", "Aviso",
                     MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
@@ -410,15 +430,16 @@ namespace LibreriaVisualFinal
                     {
                         // Insertar nueva muestra
                         sql = @"INSERT INTO Muestras
-                                (Nombre,Codigo,FechaRecepcion,TipoId,Resultado,Reactivos,Observaciones,Urgente)
-                                VALUES (@Nombre,@Codigo,@Fecha,@TipoId,@Resultado,@Reactivos,@Obs,@Urgente)";
+                                (Nombre,Codigo,FechaRecepcion,TipoId,Resultado,Reactivos,Observaciones,Urgente,VolumenMl)
+                                VALUES (@Nombre,@Codigo,@Fecha,@TipoId,@Resultado,@Reactivos,@Obs,@Urgente,@VolumenMl)";
                     }
                     else
                     {
                         // Actualizar muestra existente
                         sql = @"UPDATE Muestras SET
                                 Nombre=@Nombre, Codigo=@Codigo, FechaRecepcion=@Fecha, TipoId=@TipoId,
-                                Resultado=@Resultado, Reactivos=@Reactivos, Observaciones=@Obs, Urgente=@Urgente
+                                Resultado=@Resultado, Reactivos=@Reactivos, Observaciones=@Obs, Urgente=@Urgente,
+                                VolumenMl=@VolumenMl
                                 WHERE Id=@Id";
                     }
 
@@ -432,6 +453,7 @@ namespace LibreriaVisualFinal
                         cmd.Parameters.AddWithValue("@Reactivos", ObtenerReactivos());
                         cmd.Parameters.AddWithValue("@Obs", txtObservaciones.Text.Trim());
                         cmd.Parameters.AddWithValue("@Urgente", chkUrgente.IsChecked == true ? 1 : 0);
+                        cmd.Parameters.AddWithValue("@VolumenMl", volumenMl);
                         if (seleccionada != null)
                             cmd.Parameters.AddWithValue("@Id", seleccionada.Id);
 

@@ -273,7 +273,7 @@
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
-                        <TextBlock Text="EDITAR TIPO" FontSize="10" FontWeight="SemiBold"
+                        <TextBlock Text="REGISTRAR O EDITAR TIPO" FontSize="10" FontWeight="SemiBold"
                                    Foreground="{StaticResource ColorSecundario}" Margin="0,0,0,6"/>
                         <TextBlock Text="Nombre del tipo *" FontWeight="SemiBold" Margin="0,0,0,4"/>
                         <TextBox x:Name="txtTipoNombre" Style="{StaticResource CampoTexto}" Margin="0,0,0,8"
@@ -617,9 +617,23 @@
                                 </StackPanel>
                             </Grid>
 
-                            <TextBlock Text="Tipo de muestra" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
-                            <ComboBox x:Name="cmbTipo" Margin="0,0,0,10"
-                                      DisplayMemberPath="NombreArea" SelectedValuePath="Id"/>
+                            <Grid Margin="0,0,0,10">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="12"/>
+                                    <ColumnDefinition Width="140"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel>
+                                    <TextBlock Text="Tipo de muestra" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                                    <ComboBox x:Name="cmbTipo"
+                                              DisplayMemberPath="NombreArea" SelectedValuePath="Id"/>
+                                </StackPanel>
+                                <StackPanel Grid.Column="2">
+                                    <TextBlock Text="Volumen (ml) *" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
+                                    <TextBox x:Name="txtVolumen" Style="{StaticResource CampoTexto}"
+                                             ToolTip="Volumen de la muestra en mililitros"/>
+                                </StackPanel>
+                            </Grid>
 
                             <TextBlock Text="Resultado del análisis" FontWeight="SemiBold" Margin="0,0,0,6" Foreground="{StaticResource ColorTexto}"/>
                             <UniformGrid Columns="3" Margin="0,0,0,12">

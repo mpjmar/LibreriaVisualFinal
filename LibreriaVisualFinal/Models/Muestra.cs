@@ -15,6 +15,7 @@ namespace LibreriaVisualFinal
         public string Reactivos { get; set; } 
         public string Observaciones { get; set; }
         public bool Urgente { get; set; }
+        public double VolumenMl { get; set; }
 
 
         public string DescripcionLista
