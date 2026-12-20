@@ -38,6 +38,7 @@ namespace LibreriaVisualFinal
 
         public string NombreMostrar => Id == 0 ? "Todas las muestras" : Nombre;
         public string AreaMostrar => Id == 0 ? "Vista general" : Area;
-        public string NombreArea => Nombre + " — " + Area; 
+        public string NombreArea => Nombre + " — " + Area;
+        public string Icono => Id == 0 ? "\uE8A5" : "\uE8FD"; 
     }
 }

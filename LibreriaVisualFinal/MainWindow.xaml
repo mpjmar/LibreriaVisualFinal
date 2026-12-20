@@ -355,8 +355,7 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock x:Name="IconoTipo"
-                                               Text="&#xE8FD;"
+                                    <TextBlock Text="{Binding Icono}"
                                                Style="{StaticResource IconoMdl2}"
                                                FontSize="16"
                                                Foreground="{StaticResource ColorPrincipal}"
@@ -374,11 +373,6 @@
                                         <TextBlock Text="{Binding Cantidad}" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
                                     </Border>
                                 </Grid>
-                                <DataTemplate.Triggers>
-                                    <DataTrigger Binding="{Binding Id}" Value="0">
-                                        <Setter TargetName="IconoTipo" Property="Text" Value="&#xE8A5;"/>
-                                    </DataTrigger>
-                                </DataTemplate.Triggers>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
                     </ListBox>
