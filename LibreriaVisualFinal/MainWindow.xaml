@@ -103,7 +103,7 @@
         </Style>
 
         <Style x:Key="CampoTexto" TargetType="TextBox">
-            <Setter Property="MinHeight" Value="36"/>
+            <Setter Property="Height" Value="36"/>
             <Setter Property="Padding" Value="10,6"/>
             <Setter Property="Background" Value="{StaticResource ColorTarjeta}"/>
             <Setter Property="BorderBrush" Value="{StaticResource ColorBorde}"/>
@@ -417,9 +417,11 @@
                                        HorizontalAlignment="Left"/>
                             <TextBox x:Name="txtBuscar"
                                      Style="{x:Null}"
+                                     Height="36"
                                      Background="Transparent"
                                      BorderThickness="0"
-                                     Padding="34,8,10,8"
+                                     Padding="34,0,10,0"
+                                     VerticalContentAlignment="Center"
                                      Foreground="{StaticResource ColorTexto}"
                                      TextChanged="txtBuscar_TextChanged"
                                      ToolTip="Buscar por nombre, código o tipo"/>
@@ -663,7 +665,7 @@
 
                             <TextBlock Text="Observaciones" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
                             <TextBox x:Name="txtObservaciones" Text="" Height="78" TextWrapping="Wrap" AcceptsReturn="True"
-                                     VerticalScrollBarVisibility="Auto" Margin="0,0,0,10"
+                                     VerticalScrollBarVisibility="Auto" VerticalContentAlignment="Top" Margin="0,0,0,10"
                                      Style="{StaticResource CampoTexto}"/>
 
                             <Border BorderBrush="{StaticResource ColorBorde}" BorderThickness="1" CornerRadius="8" Padding="12"
