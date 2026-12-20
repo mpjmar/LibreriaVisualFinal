@@ -93,22 +93,22 @@
                                 <ColumnDefinition Width="6"/>
                                 <ColumnDefinition Width="*"/>
                             </Grid.ColumnDefinitions>
-                            <Button x:Name="btnNuevoTipo" Grid.Column="0" Style="{StaticResource BotonSecundario}"
-                                    Padding="6,8" Click="btnNuevoTipo_Click" ToolTip="Preparar un tipo nuevo">
+                            <Button x:Name="btnNuevoTipo" Grid.Column="0" Style="{StaticResource BotonTipoSecundario}"
+                                    Click="btnNuevoTipo_Click" ToolTip="Preparar un tipo nuevo">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE710;" Style="{StaticResource IconoMdl2}" FontSize="12" Margin="0,0,4,0"/>
                                     <TextBlock Text="Nuevo" FontSize="13" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button x:Name="btnGuardarTipo" Grid.Column="2" Style="{StaticResource BotonPrincipal}"
-                                    Padding="6,8" Click="btnGuardarTipo_Click" ToolTip="Guardar el tipo seleccionado">
+                            <Button x:Name="btnGuardarTipo" Grid.Column="2" Style="{StaticResource BotonTipoPrincipal}"
+                                    Click="btnGuardarTipo_Click" ToolTip="Guardar el tipo seleccionado">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE74E;" Style="{StaticResource IconoMdl2}" FontSize="12" Margin="0,0,4,0"/>
                                     <TextBlock Text="Guardar" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
                                 </StackPanel>
                             </Button>
-                            <Button x:Name="btnEliminarTipo" Grid.Column="4" Style="{StaticResource BotonPeligro}"
-                                    Padding="6,8" Click="btnEliminarTipo_Click" ToolTip="Eliminar el tipo seleccionado">
+                            <Button x:Name="btnEliminarTipo" Grid.Column="4" Style="{StaticResource BotonTipoPeligro}"
+                                    Click="btnEliminarTipo_Click" ToolTip="Eliminar el tipo seleccionado">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE74D;" Style="{StaticResource IconoMdl2}" FontSize="12" Margin="0,0,4,0"/>
                                     <TextBlock Text="Eliminar" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
@@ -201,7 +201,7 @@
                 </Border.Effect>
                 <DockPanel>
                     <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
-                        <Button x:Name="btnNueva" DockPanel.Dock="Right" Width="122" Height="52" Padding="10,6" Margin="8,0,0,0"
+                        <Button x:Name="btnNueva" DockPanel.Dock="Right" Width="122" Height="52" Margin="8,0,0,0"
                                 Style="{StaticResource BotonPrincipal}"
                                 Click="btnNueva_Click">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -440,14 +440,12 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel>
                                     <TextBlock Text="Tipo de muestra" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
-                                    <ComboBox x:Name="cmbTipo" Height="36"
+                                    <ComboBox x:Name="cmbTipo"
                                               DisplayMemberPath="NombreArea" SelectedValuePath="Id"/>
                                 </StackPanel>
                                 <StackPanel Grid.Column="2">
                                     <TextBlock Text="Volumen (ml)" FontWeight="SemiBold" Margin="0,0,0,4" Foreground="{StaticResource ColorTexto}"/>
                                     <TextBox x:Name="txtVolumen" Style="{StaticResource CampoTexto}"
-                                             Foreground="{StaticResource ColorTexto}"
-                                             Background="{StaticResource ColorTarjeta}"
                                              ToolTip="Volumen de la muestra en mililitros"/>
                                 </StackPanel>
                             </Grid>
