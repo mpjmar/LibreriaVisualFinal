@@ -230,9 +230,28 @@
                                                 </DiscreteObjectKeyFrame.Value>
                                             </DiscreteObjectKeyFrame>
                                         </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimation Duration="0"
+                                                         Storyboard.TargetName="PART_ContentHost"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="1"/>
                                     </Storyboard>
                                 </VisualState>
-                                <VisualState Name="Watermarked"/>
+                                <VisualState Name="Watermarked">
+                                    <Storyboard>
+                                        <ObjectAnimationUsingKeyFrames Storyboard.TargetName="PART_Watermark"
+                                                                       Storyboard.TargetProperty="Visibility">
+                                            <DiscreteObjectKeyFrame KeyTime="0">
+                                                <DiscreteObjectKeyFrame.Value>
+                                                    <Visibility>Visible</Visibility>
+                                                </DiscreteObjectKeyFrame.Value>
+                                            </DiscreteObjectKeyFrame>
+                                        </ObjectAnimationUsingKeyFrames>
+                                        <DoubleAnimation Duration="0"
+                                                         Storyboard.TargetName="PART_ContentHost"
+                                                         Storyboard.TargetProperty="Opacity"
+                                                         To="0"/>
+                                    </Storyboard>
+                                </VisualState>
                             </VisualStateGroup>
                         </VisualStateManager.VisualStateGroups>
                         <ScrollViewer x:Name="PART_ContentHost"
@@ -245,6 +264,7 @@
                                         Margin="{TemplateBinding Padding}"
                                         Foreground="{StaticResource ColorSecundario}"
                                         VerticalAlignment="Center"
+                                        Visibility="Collapsed"
                                         IsHitTestVisible="False"
                                         Focusable="False"/>
                     </Grid>

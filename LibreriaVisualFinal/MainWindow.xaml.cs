@@ -351,7 +351,7 @@ namespace LibreriaVisualFinal
             txtTituloRegistro.Text = "Nueva muestra";
             txtNombre.Text = "";
             txtCodigo.Text = "";
-            dpFecha.SelectedDate = DateTime.Today;
+            dpFecha.SelectedDate = null;
             cmbTipo.SelectedIndex = -1;
             rbNormal.IsChecked = true;
             rbRevision.IsChecked = false;
