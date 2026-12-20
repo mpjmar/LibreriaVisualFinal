@@ -279,8 +279,12 @@
                     </StackPanel>
 
                     <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
-                        <TextBlock Text="REGISTRAR O EDITAR TIPO" FontSize="13" FontWeight="SemiBold"
-                                   Foreground="{StaticResource ColorSecundario}" Margin="0,0,0,6"/>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <TextBlock Text="&#xE70F;" Style="{StaticResource IconoMdl2}" FontSize="14"
+                                       Foreground="{StaticResource ColorPrincipal}" Margin="0,0,6,0"/>
+                            <TextBlock Text="REGISTRAR O EDITAR TIPO" FontSize="13" FontWeight="SemiBold"
+                                       Foreground="{StaticResource ColorSecundario}" VerticalAlignment="Center"/>
+                        </StackPanel>
                         <TextBlock Text="Nombre del tipo *" FontWeight="SemiBold" Margin="0,0,0,4"/>
                         <TextBox x:Name="txtTipoNombre" Style="{StaticResource CampoTexto}" Margin="0,0,0,8"
                                  ToolTip="Nombre del tipo de muestra"/>
@@ -297,15 +301,24 @@
                             </Grid.ColumnDefinitions>
                             <Button x:Name="btnNuevoTipo" Grid.Column="0" Style="{StaticResource BotonSecundario}"
                                     Padding="6,8" Click="btnNuevoTipo_Click" ToolTip="Preparar un tipo nuevo">
-                                <TextBlock Text="Nuevo" FontSize="13"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE710;" Style="{StaticResource IconoMdl2}" FontSize="12" Margin="0,0,4,0"/>
+                                    <TextBlock Text="Nuevo" FontSize="13" VerticalAlignment="Center"/>
+                                </StackPanel>
                             </Button>
                             <Button x:Name="btnGuardarTipo" Grid.Column="2" Style="{StaticResource BotonPrincipal}"
                                     Padding="6,8" Click="btnGuardarTipo_Click" ToolTip="Guardar el tipo seleccionado">
-                                <TextBlock Text="Guardar" FontSize="13" FontWeight="SemiBold"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE74E;" Style="{StaticResource IconoMdl2}" FontSize="12" Margin="0,0,4,0"/>
+                                    <TextBlock Text="Guardar" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
                             </Button>
                             <Button x:Name="btnEliminarTipo" Grid.Column="4" Style="{StaticResource BotonPeligro}"
                                     Padding="6,8" Click="btnEliminarTipo_Click" ToolTip="Eliminar el tipo seleccionado">
-                                <TextBlock Text="Eliminar" FontSize="13" FontWeight="SemiBold"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE74D;" Style="{StaticResource IconoMdl2}" FontSize="12" Margin="0,0,4,0"/>
+                                    <TextBlock Text="Eliminar" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                </StackPanel>
                             </Button>
                         </Grid>
                     </StackPanel>
@@ -355,11 +368,15 @@
                                         <ColumnDefinition Width="*"/>
                                         <ColumnDefinition Width="Auto"/>
                                     </Grid.ColumnDefinitions>
-                                    <TextBlock Text="{Binding Icono}"
-                                               Style="{StaticResource IconoMdl2}"
-                                               FontSize="16"
-                                               Foreground="{StaticResource ColorPrincipal}"
-                                               Margin="0,0,10,0"/>
+                                    <Border Width="28" Height="28" CornerRadius="8"
+                                            Background="{StaticResource ColorSeleccion}"
+                                            Margin="0,0,10,0">
+                                        <TextBlock Text="{Binding Icono}"
+                                                   Style="{StaticResource IconoMdl2}"
+                                                   FontSize="14"
+                                                   Foreground="{StaticResource ColorPrincipal}"
+                                                   HorizontalAlignment="Center"/>
+                                    </Border>
                                     <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                         <TextBlock Text="{Binding NombreMostrar}" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
                                         <TextBlock Text="{Binding AreaMostrar}" FontSize="13" Foreground="{StaticResource ColorSecundario}"/>
