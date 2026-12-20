@@ -246,7 +246,7 @@
 
         <Grid Grid.Row="1">
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="250"/>
+                <ColumnDefinition Width="270"/>
                 <ColumnDefinition Width="12"/>
                 <ColumnDefinition Width="360"/>
                 <ColumnDefinition Width="12"/>
@@ -270,6 +270,38 @@
                                        Foreground="{StaticResource ColorPrincipal}" Margin="0,0,8,0"/>
                             <TextBlock Text="Tipos de muestra" FontSize="18" FontWeight="SemiBold" Foreground="{StaticResource ColorTexto}"/>
                         </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                        <TextBlock Text="EDITAR TIPO" FontSize="10" FontWeight="SemiBold"
+                                   Foreground="{StaticResource ColorSecundario}" Margin="0,0,0,6"/>
+                        <TextBlock Text="Nombre del tipo *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="txtTipoNombre" Style="{StaticResource CampoTexto}" Margin="0,0,0,8"
+                                 ToolTip="Nombre del tipo de muestra"/>
+                        <TextBlock Text="Área *" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                        <TextBox x:Name="txtTipoArea" Style="{StaticResource CampoTexto}" Margin="0,0,0,8"
+                                 ToolTip="Área del laboratorio asociada al tipo"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="6"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="6"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Button x:Name="btnNuevoTipo" Grid.Column="0" Style="{StaticResource BotonSecundario}"
+                                    Padding="6,8" Click="btnNuevoTipo_Click" ToolTip="Preparar un tipo nuevo">
+                                <TextBlock Text="Nuevo" FontSize="12"/>
+                            </Button>
+                            <Button x:Name="btnGuardarTipo" Grid.Column="2" Style="{StaticResource BotonPrincipal}"
+                                    Padding="6,8" Click="btnGuardarTipo_Click" ToolTip="Guardar el tipo seleccionado">
+                                <TextBlock Text="Guardar" FontSize="12" FontWeight="SemiBold"/>
+                            </Button>
+                            <Button x:Name="btnEliminarTipo" Grid.Column="4" Style="{StaticResource BotonPeligro}"
+                                    Padding="6,8" Click="btnEliminarTipo_Click" ToolTip="Eliminar el tipo seleccionado">
+                                <TextBlock Text="Eliminar" FontSize="12" FontWeight="SemiBold"/>
+                            </Button>
+                        </Grid>
                     </StackPanel>
 
                     <ListBox x:Name="lstTipos" BorderThickness="0" Background="Transparent"

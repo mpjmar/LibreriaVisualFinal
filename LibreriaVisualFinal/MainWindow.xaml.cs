@@ -11,6 +11,7 @@ namespace LibreriaVisualFinal
     {
         private List<Muestra> todas = new List<Muestra>();
         private Muestra seleccionada = null;
+        private TipoMuestra tipoSeleccionado = null;
 
         public MainWindow()
         {
@@ -156,7 +157,135 @@ namespace LibreriaVisualFinal
             if (!IsLoaded) return;
             TipoMuestra tipo = lstTipos.SelectedItem as TipoMuestra;
             txtFiltroTipo.Text = tipo == null || tipo.Id == 0 ? "Todos los tipos" : tipo.Nombre;
+            MostrarTipoSeleccionado(tipo);
             CargarMuestras(TipoSeleccionadoId(), txtBuscar.Text);
+        }
+
+        // Rellena el formulario del tipo o lo deja vacío si está "Todas"
+        private void MostrarTipoSeleccionado(TipoMuestra tipo)
+        {
+            if (tipo == null || tipo.Id == 0)
+            {
+                tipoSeleccionado = null;
+                txtTipoNombre.Text = "";
+                txtTipoArea.Text = "";
+                return;
+            }
+
+            tipoSeleccionado = tipo;
+            txtTipoNombre.Text = tipo.Nombre;
+            txtTipoArea.Text = tipo.Area;
+        }
+
+        private void btnNuevoTipo_Click(object sender, RoutedEventArgs e)
+        {
+            lstTipos.SelectedItem = null;
+            tipoSeleccionado = null;
+            txtTipoNombre.Text = "";
+            txtTipoArea.Text = "";
+            txtTipoNombre.Focus();
+        }
+
+        // Inserta o actualiza un tipo de muestra
+        private void btnGuardarTipo_Click(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtTipoNombre.Text) ||
+                string.IsNullOrWhiteSpace(txtTipoArea.Text))
+            {
+                MessageBox.Show("Completa el nombre y el área del tipo.", "Aviso",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            try
+            {
+                using (SQLiteConnection conn = Database.GetConnection())
+                {
+                    conn.Open();
+
+                    string sql;
+                    if (tipoSeleccionado == null)
+                    {
+                        sql = "INSERT INTO TiposMuestra (Nombre, Area) VALUES (@Nombre, @Area)";
+                    }
+                    else
+                    {
+                        sql = "UPDATE TiposMuestra SET Nombre=@Nombre, Area=@Area WHERE Id=@Id";
+                    }
+
+                    using (SQLiteCommand cmd = new SQLiteCommand(sql, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@Nombre", txtTipoNombre.Text.Trim());
+                        cmd.Parameters.AddWithValue("@Area", txtTipoArea.Text.Trim());
+                        if (tipoSeleccionado != null)
+                            cmd.Parameters.AddWithValue("@Id", tipoSeleccionado.Id);
+
+                        cmd.ExecuteNonQuery();
+                    }
+                }
+
+                string nombreGuardado = txtTipoNombre.Text.Trim();
+                string areaGuardada = txtTipoArea.Text.Trim();
+                CargarTipos();
+                CargarComboTipos();
+
+                TipoMuestra guardado = (lstTipos.ItemsSource as List<TipoMuestra>)
+                    .FirstOrDefault(t => t.Id != 0 && t.Nombre == nombreGuardado && t.Area == areaGuardada);
+                if (guardado != null)
+                    lstTipos.SelectedItem = guardado;
+
+                MessageBox.Show("Tipo de muestra guardado correctamente.", "OK",
+                    MessageBoxButton.OK, MessageBoxImage.Information);
+            }
+            catch (SQLiteException ex)
+            {
+                MessageBox.Show("Error al guardar el tipo: " + ex.Message, "Error",
+                    MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+        }
+
+        // Elimina un tipo solo si no tiene muestras asociadas
+        private void btnEliminarTipo_Click(object sender, RoutedEventArgs e)
+        {
+            if (tipoSeleccionado == null)
+            {
+                MessageBox.Show("Selecciona un tipo de muestra para eliminar.", "Aviso",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (tipoSeleccionado.Cantidad > 0)
+            {
+                MessageBox.Show("No se puede eliminar un tipo que tiene muestras asociadas.", "Aviso",
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            MessageBoxResult r = MessageBox.Show(
+                "¿Eliminar el tipo " + tipoSeleccionado.Nombre + "?",
+                "Confirmar eliminación",
+                MessageBoxButton.YesNo,
+                MessageBoxImage.Question);
+
+            if (r != MessageBoxResult.Yes) return;
+
+            using (SQLiteConnection conn = Database.GetConnection())
+            {
+                conn.Open();
+                using (SQLiteCommand cmd = new SQLiteCommand("DELETE FROM TiposMuestra WHERE Id=@Id", conn))
+                {
+                    cmd.Parameters.AddWithValue("@Id", tipoSeleccionado.Id);
+                    cmd.ExecuteNonQuery();
+                }
+            }
+
+            tipoSeleccionado = null;
+            CargarTipos();
+            CargarComboTipos();
+            CargarMuestras();
+
+            MessageBox.Show("Tipo de muestra eliminado.", "OK",
+                MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void txtBuscar_TextChanged(object sender, TextChangedEventArgs e)
