@@ -17,10 +17,19 @@ namespace LibreriaVisualFinal
         public MainWindow()
         {
             InitializeComponent();
+            btnAccion.Click += BtnAccion_Click;
             Database.Initialize();
             CargarTipos();
             CargarComboTipos();
             CargarMuestras();
+        }
+
+        private void BtnAccion_Click(object sender, RoutedEventArgs e)
+        {
+            miVisor.MensajeAccion = "Acción lanzada a las " + DateTime.Now.ToString("HH:mm:ss");
+
+            Random random = new Random();
+            miVisor.ProgresoValor = random.Next(0, 101);
         }
 
         // Carga el listado izquierdo con los tipos de muestra y su contador

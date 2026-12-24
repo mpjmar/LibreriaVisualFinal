@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="LibreriaVisualFinal/LibreriaVisualFinal.csproj" Id="5fffdd56-34ff-49d3-b23b-c25f20dcdaa4" />
+  <Project Path="LibreriaVisualFinal_Lib/LibreriaVisualFinal_Lib.csproj" Id="dbdcaa50-e05c-46a9-ae0a-ee5df3321b19" />
 </Solution>
